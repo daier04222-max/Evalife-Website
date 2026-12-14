@@ -60,7 +60,7 @@
   <!-- ==========================================
        顶部固定导航栏（五大独立页面框架）
        ========================================== -->
-  <header class="sticky top-0 z-50 bg-brand-light/95 backdrop-blur-md border-b border-stone-200 h-20">
+  <header id="main-header" class="sticky top-0 z-50 bg-brand-light/95 backdrop-blur-md border-b border-stone-200 h-20 transition-transform duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
       <!-- 品牌 Logo（点击回 Home 页） -->
       <a href="javascript:void(0)" onclick="switchPage('home')" class="flex items-center gap-2.5">
@@ -1717,6 +1717,31 @@
 
     // 页面加载时自动渲染健康疗法板块
     document.addEventListener('DOMContentLoaded', renderTherapySection);
+
+    // 监听滚动方向：向下滑隐藏导航栏，向上滑重新显示
+    let lastScrollY = window.scrollY;
+    const mainHeader = document.getElementById('main-header');
+
+    window.addEventListener('scroll', () => {
+      if (!mainHeader) return;
+
+      const currentScrollY = window.scrollY;
+      const mobileMenu = document.getElementById('mobile-menu');
+      const isMenuOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
+
+      // 如果在页面最顶部，或者手机端菜单正展开着，保持导航栏显示
+      if (currentScrollY <= 80 || isMenuOpen) {
+        mainHeader.classList.remove('-translate-y-full');
+      } else if (currentScrollY > lastScrollY) {
+        // 向下滚动：向上移出屏幕隐藏
+        mainHeader.classList.add('-translate-y-full');
+      } else {
+        // 向上滚动：滑回屏幕显示
+        mainHeader.classList.remove('-translate-y-full');
+      }
+
+      lastScrollY = currentScrollY;
+    }, { passive: true });
   </script>
 </body>
 </html>
