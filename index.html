@@ -42,6 +42,7 @@
     .hero-delay-1 { animation-delay: 0.15s; }
     .hero-delay-2 { animation-delay: 0.4s; }
     .hero-delay-3 { animation-delay: 0.65s; }
+    .hero-delay-4 { animation-delay: 0.9s; }
 </style>
 <head>
   <meta charset="UTF-8" />
@@ -473,32 +474,43 @@
   <!-- ==========================================
        新增第 2 页：全周期养护（女神子宫保养排毒卡 & 全方位骨龄健康评估）
        ========================================== -->
-  <section id="page-fullcycle" class="page-view hidden pb-24">
-
-    <!-- 1. 顶部视觉横幅 -->
-    <div class="relative bg-brand-dark text-white py-20 px-4 sm:px-6 overflow-hidden">
-      <div class="absolute inset-0 opacity-25">
+  <!-- 1. 顶部全屏视觉横幅（占满整个屏幕 + 四行文字依次从下往上渐入） -->
+    <div class="relative w-full h-[calc(100vh-5rem)] flex flex-col items-center justify-center bg-brand-dark text-white px-4 sm:px-6 overflow-hidden">
+      <!-- 全屏背景壁纸（请保留你原本的玫瑰壁纸路径） -->
+      <div class="absolute inset-0">
         <img src="images/background1.jpeg" 
              alt="女性全周期养护" class="w-full h-full object-cover" />
+        <!-- 柔和暗色遮罩，保证白色文字清晰可读 -->
+        <div class="absolute inset-0 bg-black/45"></div>
       </div>
+
+      <!-- 中央渐入文字区 -->
       <div class="relative z-10 max-w-4xl mx-auto text-center space-y-4">
-        <span class="inline-block text-xs font-bold tracking-[0.2em] text-brand-accent uppercase px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm">
+        <span class="hero-animate hero-delay-1 inline-block text-xs font-bold tracking-[0.2em] text-brand-accent uppercase px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm">
           ESSENTIAL FULL-CYCLE CARE FOR MALAYSIAN WOMEN
         </span>
-        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide">
+        <h1 class="hero-animate hero-delay-2 font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide drop-shadow-md">
           大马女人必做的全周期养护
         </h1>
-        <p class="text-brand-card text-base sm:text-lg font-medium tracking-wide">
+        <p class="hero-animate hero-delay-3 text-brand-card text-base sm:text-xl font-medium tracking-wide drop-shadow">
           深耕产康 · 引领未来 — 让每一次护理，都有不可复制的变化
         </p>
-        <p class="text-stone-300 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed font-light">
+        <p class="hero-animate hero-delay-4 text-stone-200 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed font-light drop-shadow">
           专为女性打造的【子宫保养排毒】与【骨盆体态健康评估】全周期定制方案，兼顾私密生殖内环境净化与产后/日常骨盆体态重塑，由内而外找回少女状态。
         </p>
       </div>
+
+      <!-- 底部向下滑动引导箭头 -->
+      <a href="#fullcycle-content" class="absolute bottom-8 z-10 animate-bounce text-white/80 hover:text-white flex flex-col items-center gap-1 text-xs">
+        <span>向下滑动查看详情</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7"></path>
+        </svg>
+      </a>
     </div>
 
-    <!-- 2. 核心理念快捷栏 -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
+    <!-- 2. 核心理念快捷栏（已去掉 -mt-8 叠加，顺延到全屏壁纸下方） -->
+    <div id="fullcycle-content" class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 scroll-mt-24">
       <div class="bg-white rounded-2xl shadow-md border border-stone-100 p-6 sm:p-8 grid sm:grid-cols-3 gap-6 text-center">
         <div>
           <p class="font-serif font-bold text-lg text-brand-dark">6+1 宫廷级私密排毒</p>
