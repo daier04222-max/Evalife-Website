@@ -20,6 +20,28 @@
   .delay-300 { transition-delay: 0.4s; }
   .delay-400 { transition-delay: 0.55s; }
   .delay-500 { transition-delay: 0.7s; }
+
+  /* 首屏文字从下往上渐入动画 */
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-animate {
+      opacity: 0; /* 动画开始前先隐藏 */
+      animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 三行文字依次出现的延迟时间 */
+    .hero-delay-1 { animation-delay: 0.15s; }
+    .hero-delay-2 { animation-delay: 0.4s; }
+    .hero-delay-3 { animation-delay: 0.65s; }
 </style>
 <head>
   <meta charset="UTF-8" />
@@ -160,11 +182,11 @@
 
       <!-- 全屏图中央品牌视觉叠加文字与下滑提示 -->
       <div class="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4">
-        <span class="text-xs sm:text-sm tracking-[0.35em] uppercase text-brand-card mb-3">WELCOME TO EVALIFE WELLNESS</span>
-        <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide drop-shadow-sm">
+        <span class="hero-animate hero-delay-1 text-xs sm:text-sm tracking-[0.35em] uppercase text-brand-card mb-3">WELCOME TO EVALIFE WELLNESS</span>
+        <h1 class="hero-animate hero-delay-2 font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide drop-shadow-sm">
           Revitalize your body and mind, customize your health and aesthetics.
         </h1>
-        <p class="mt-4 text-sm sm:text-base text-stone-200 max-w-xl font-light">
+        <p class="hero-animate hero-delay-3 mt-4 text-sm sm:text-base text-stone-200 max-w-xl font-light">
           Integrating traditional Chinese medicine wisdom with modern cell regeneration technology, we create a private and reassuring healing space just for you.
         </p>
 
