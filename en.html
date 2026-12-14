@@ -1106,6 +1106,60 @@
         </iframe>
       </div>
     </div>
+
+    <!-- 2. 到店路线视频指引（两段 30 秒实拍视频） -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-widest text-brand-accent uppercase">WALKING GUIDE VIDEOS</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark mt-2">Video guide to the store</h2>
+        <p class="text-stone-600 text-sm mt-2">Worried about getting lost on your first visit? Click to watch a 30-second video showing how to easily reach the store.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        
+        <!-- 路线一视频卡片 -->
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-brand-card text-brand-primary text-xs font-bold px-3.5 py-1 rounded-full">Route 01</span>
+              <span class="text-xs text-stone-400">30-Second Real-Time Shooting Guide</span>
+            </div>
+            <!-- 请把下面的起点名称和简短说明改成你们实际的走法 -->
+            <h3 class="font-serif font-bold text-lg text-brand-dark">Starting from the NSK direction</h3>
+            <p class="text-xs text-stone-500 mt-1 mb-5">Follow the video to easily find the Signature 2 elevator entrance, which leads directly to the store.</p>
+          </div>
+
+          <!-- 视频播放器（preload="metadata" 可避免未点击时偷跑流量；playsinline 适配苹果手机） -->
+          <div class="rounded-2xl overflow-hidden bg-stone-900 shadow-inner">
+            <video controls playsinline preload="metadata" class="w-full h-[460px] object-contain">
+              <source src="videos/route-3.mp4" type="video/mp4" />
+              Your browser does not support video playback. Please click the Google Maps navigation above.
+            </video>
+          </div>
+        </div>
+
+        <!-- 路线二视频卡片 -->
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-brand-card text-brand-primary text-xs font-bold px-3.5 py-1 rounded-full">Route 02</span>
+              <span class="text-xs text-stone-400">30-Second Real-Time Shooting Guide</span>
+            </div>
+            <!-- 请把下面的起点名称和简短说明改成你们实际的走法 -->
+            <h3 class="font-serif font-bold text-lg text-brand-dark">Starting from the direction of Sunway Velocity shopping mall</h3>
+            <p class="text-xs text-stone-500 mt-1 mb-5">Follow the video directions on foot to quickly reach store V06-02-03.</p>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-stone-900 shadow-inner">
+            <video controls playsinline preload="metadata" class="w-full h-[460px] object-contain">
+              <source src="videos/route-2.mp4" type="video/mp4" />
+              Your browser does not support video playback. Please click the Google Maps navigation above.
+            </video>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </section>
 
 
